@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import lib from '../generated/library.json';
+const seed = (s) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+const shape = (l) => { const n = seed(l.id), w = 84 + (n % 5) * 4; return `--w:${w}%;--x:${((n >>> 3) % 3) * (100 - w) / 2}%;--h:${3 + Math.min(l.parts.length, 6) * 0.3}rem`; };
+const MAX = 7;
+const B = import.meta.env.BASE_URL;
+---
+<Base>
+  <div class="opening"><h1>{lib.site.tagline ?? lib.site.title}</h1><p class="resume" hidden><a class="button" href={B}></a></p></div>
+  {lib.topics.length === 0 && <div class="empty"><h2>No topics yet</h2><p>Add a numbered folder such as <code>09-History</code> to the repository and put a file in it.</p></div>}
+  <div class="stacks">
+    {lib.topics.map((t) => <section class="shelf" data-color={t.color}>
+      <ul class="pile">{t.lessons.slice(0, MAX).map((l) => <li style={shape(l)}><a class="book" data-lesson={`${t.slug}/${l.id}`} href={`${B}${t.slug}/${l.id}/`}><span>{l.title}<span class="state" hidden style="position:absolute;clip-path:inset(50%)"> (finished)</span></span></a></li>)}</ul>
+      <h2><a href={`${B}${t.slug}/`}>{t.title}</a></h2>
+      {t.description && <p>{t.description}</p>}
+      {t.lessons.length > MAX && <p><a href={`${B}${t.slug}/`}>See all {t.lessons.length} lessons</a></p>}
+    </section>)}
+  </div>
+</Base>
+<script>
+  import { load, paint } from '../scripts/progress';
+  paint();
+  const last = load().last;
+  if (last) { const p = document.querySelector<HTMLElement>('.resume')!; const a = p.querySelector('a')!; a.href = last.url; a.textContent = `Continue ${last.title}`; p.hidden = false; }
+</script>

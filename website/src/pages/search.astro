@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import lib from '../generated/library.json';
+const kinds = [...new Set(lib.topics.flatMap((t) => t.lessons.flatMap((l) => l.kinds)))].sort();
+const B = import.meta.env.BASE_URL;
+---
+<Base title="Search" search={false}>
+  <div class="head"><h1>Search the library</h1></div>
+  <form class="find" id="form" role="search"><input type="search" id="q" aria-label="Search lessons, slides and PDFs"><button>Search</button></form>
+  <div class="filters"><label>Topic<select id="topic"><option value="">All topics</option>{lib.topics.map((t) => <option>{t.title}</option>)}</select></label>
+  <label>Type<select id="type"><option value="">All types</option>{kinds.map((k) => <option>{k}</option>)}</select></label></div>
+  <p id="status" role="status"></p><ol class="rows" id="out" hidden></ol>
+</Base>
+<script>
+  const el = <T extends HTMLElement>(i: string) => document.getElementById(i) as T;
+  const q = el<HTMLInputElement>('q'), topic = el<HTMLSelectElement>('topic'), type = el<HTMLSelectElement>('type'), out = el('out'), status = el('status');
+  q.value = new URLSearchParams(location.search).get('q') ?? '';
+  let pf: any, turn = 0;
+  async function run() {
+    const mine = ++turn;
+    try { if (!pf) { const url = `${import.meta.env.BASE_URL}pagefind/pagefind.js`; pf = await import(/* @vite-ignore */ url); } } catch { status.textContent = 'Search works on the published site and in "npm run preview".'; return; }
+    history.replaceState(null, '', q.value ? `?q=${encodeURIComponent(q.value)}` : location.pathname);
+    const filters: any = {}; if (topic.value) filters.topic = topic.value; if (type.value) filters.type = type.value;
+    const r = await pf.search(q.value.trim() || null, { filters });
+    const rows = await Promise.all(r.results.slice(0, 40).map((x: any) => x.data()));
+    if (mine !== turn) return;
+    status.textContent = rows.length ? `${r.results.length} ${r.results.length === 1 ? 'lesson' : 'lessons'}` : 'Nothing matches. Try a shorter word, or choose all topics and types.';
+    out.hidden = !rows.length;
+    out.replaceChildren(...rows.map((d: any) => { const li = document.createElement('li'), h = document.createElement('h2'), a = document.createElement('a'), p = document.createElement('p'); a.href = d.url; a.textContent = d.meta.title; h.append(a); p.innerHTML = d.excerpt; li.append(h, p); return li; }));
+  }
+  let wait: any;
+  q.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(run, 200); });
+  el('form').addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  topic.onchange = type.onchange = run; run();
+</script>
