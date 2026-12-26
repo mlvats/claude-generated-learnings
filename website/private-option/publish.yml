@@ -1,0 +1,52 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: publish
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: website }
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: website/package-lock.json }
+      - run: npm ci
+      # First run only: put up an empty page so there is something to lock.
+      - name: Publish the placeholder page
+        if: env.SITE_URL == ''
+        run: |
+          npx wrangler deploy --assets ./setup-page
+          echo "::warning::Placeholder published. Turn on the login, then add the SITE_URL variable (website/README.md)."
+      - name: Check that the site is private
+        if: env.SITE_URL != ''
+        run: node scripts/check-private.mjs
+      - name: Keep converted slides between runs
+        if: env.SITE_URL != ''
+        uses: actions/cache@v6
+        with:
+          path: website/.cache
+          key: converted-${{ hashFiles('0*/**', '1*/**') }}
+          restore-keys: converted-
+      - name: Install the slide converter
+        if: env.SITE_URL != ''
+        run: |
+          if find ../[0-9][0-9]* -type f | grep -qiE '\.(pptx?|docx?|odp|odt)$'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends libreoffice-impress libreoffice-writer fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea
+          fi
+      - name: Build and publish
+        if: env.SITE_URL != ''
+        run: |
+          npm run build
+          npx wrangler deploy

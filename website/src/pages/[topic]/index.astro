@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import lib from '../../generated/library.json';
+export const getStaticPaths = () => lib.topics.map((t) => ({ params: { topic: t.slug }, props: { t } }));
+const { t } = Astro.props;
+const B = import.meta.env.BASE_URL;
+---
+<Base title={t.title}>
+  <div class="head"><a class="back" href={B}>All topics</a><h1>{t.title}</h1>{t.description && <p>{t.description}</p>}</div>
+  {t.lessons.length === 0 && <p class="empty">No lessons here yet. Add files to this topic’s folder.</p>}
+  <ol class="rows" data-color={t.color}>{t.lessons.map((l) => <li data-lesson={`${t.slug}/${l.id}`}>
+    <h2><a href={`${B}${t.slug}/${l.id}/`}>{l.title}</a></h2>
+    {l.description && <p>{l.description}</p>}
+    <p class="small">{[l.level, l.minutes ? `${l.minutes} minutes` : l.pages > 0 && `${l.pages} ${l.pages === 1 ? 'page' : 'pages'}`, l.kinds.join(', ')].filter(Boolean).join('. ')}<strong class="state" hidden>. Finished</strong></p>
+  </li>)}</ol>
+</Base>
+<script>import { paint } from '../../scripts/progress'; paint();</script>
