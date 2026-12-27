@@ -9,6 +9,9 @@ const groups = (lib.groups ?? [{ title: 'Topics', description: '', color: 'slate
 const lessons = lib.topics.reduce((n, t) => n + t.lessons.length, 0);
 const count = (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
 const icon = (t) => topicIcon(t.icon);
+const svg = (paths) => `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+const day = (d) => d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '';
+const fresh = lib.fresh ?? [];
 ---
 <Base>
   <div class="home">
@@ -22,6 +25,7 @@ const icon = (t) => topicIcon(t.icon);
           <div><dt>Lessons</dt><dd>{lessons}</dd></div>
           <div><dt>Topics</dt><dd>{lib.topics.length}</dd></div>
           <div><dt>Areas</dt><dd>{groups.length}</dd></div>
+          {lib.newThisWeek > 0 && <div class="new-stat"><dt><a href="#new">new this week</a></dt><dd>{lib.newThisWeek}</dd></div>}
         </dl>
       </div>
       {lib.site.photo && <figure class="photo">
@@ -34,6 +38,28 @@ const icon = (t) => topicIcon(t.icon);
       <span>Jump in:</span>
       {groups.flatMap((g) => g.topics).map((t) => <a href={`${B}${t.slug}/`} data-color={t.color}><i aria-hidden="true"></i>{t.title}</a>)}
     </nav>
+
+    {fresh.length > 0 && <section id="new" class="fresh">
+      <div class="fresh-head">
+        <div>
+          <p class="pulse">Just added</p>
+          <h2>Fresh off the press</h2>
+          <p>The newest guides, newest first. Anything added in the last {lib.site.newDays} days has a New tag.</p>
+        </div>
+        {lib.recent.length > 0 && <a class="pill" href={`${B}new/`}>See everything new</a>}
+      </div>
+      <div class="fresh-grid">
+        {fresh.map((f) => <a class="fresh-card" href={`${B}${f.topic}/${f.id}/`} data-color={f.color} data-lesson={`${f.topic}/${f.id}`}>
+          <span class="cover">
+            {f.cover ? <img src={f.cover} alt="" loading="lazy" width="480" height="621"> : <span class="cover-icon" aria-hidden="true" set:html={svg(icon(f))}></span>}
+            {f.isNew && <span class="new-tag">New</span>}
+          </span>
+          <span class="fresh-topic">{f.topicTitle}</span>
+          <span class="fresh-title">{f.title}</span>
+          <span class="fresh-meta">{[f.added && `Added ${day(f.added)}`, f.pages > 0 && `${f.pages} pages`].filter(Boolean).join(' · ')}</span>
+        </a>)}
+      </div>
+    </section>}
 
     {lib.topics.length === 0 && <div class="empty"><h2>No topics yet</h2><p>Add a numbered folder such as <code>09-History</code> to the repository and put a file in it.</p></div>}
 

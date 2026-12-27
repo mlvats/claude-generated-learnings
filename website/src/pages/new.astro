@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import lib from '../generated/library.json';
+import { lessonIcon } from '../lib/icons';
+const B = import.meta.env.BASE_URL;
+const svg = (paths) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+const day = (d) => d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '';
+const recent = lib.recent ?? [];
+---
+<Base title="Everything new">
+  <div class="home topic-page" data-color="marigold">
+    <a class="back" href={B}>All topics</a>
+    <header class="topic-head">
+      <div>
+        <p class="pulse">Just added</p>
+        <h1>Everything new</h1>
+        <p>Guides added in the last {lib.site.newDays} days, newest first.</p>
+        <p class="count">{recent.length} {recent.length === 1 ? 'lesson' : 'lessons'}</p>
+      </div>
+    </header>
+    {recent.length === 0 && <p class="empty-dark">Nothing new in the last {lib.site.newDays} days.</p>}
+    <ol class="cards lesson-cards">{recent.map((l) => <li>
+      <a class="topic lesson-card" data-color={l.color} data-lesson={`${l.topic}/${l.id}`} href={`${B}${l.topic}/${l.id}/`}>
+        <span class="title-row">
+          <span class="icon" aria-hidden="true" set:html={svg(lessonIcon(l.title, l.icon))}></span>
+          <h2>{l.title}</h2>
+        </span>
+        <span class="meta">{[l.topicTitle, `Added ${day(l.added)}`, l.pages > 0 && `${l.pages} pages`].filter(Boolean).join(' · ')}</span>
+        <span class="state done-tag" hidden>Finished</span>
+      </a>
+    </li>)}</ol>
+  </div>
+</Base>
+<script>import { paint } from '../scripts/progress'; paint();</script>

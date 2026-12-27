@@ -131,6 +131,21 @@ function embed(u) {
   return v ? `https://player.vimeo.com/video/${v[1]}` : null;
 }
 
+// When each file first arrived in the repository, from git history. Needs a full clone (fetch-depth: 0).
+let firstSeen;
+function addedOn(file) {
+  if (!firstSeen) {
+    firstSeen = new Map();
+    try {
+      const log = execFileSync('git', ['log', '--diff-filter=A', '--format=@%cI', '--name-only', '--', '.'], { cwd: SRC, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+      let day = null;
+      for (const line of log.split('\n')) { if (line.startsWith('@')) day = line.slice(1, 11); else if (line.trim()) firstSeen.set(line.trim(), day); } // newest first, so the last write is the first add
+    } catch { warn('Git history could not be read, so "Fresh off the press" uses file dates.'); }
+  }
+  const key = path.relative(SRC, file).split(path.sep).join('/');
+  return firstSeen.get(key) ?? fs.statSync(file).mtime.toISOString().slice(0, 10);
+}
+
 async function lesson(files, dirName, topicSlug, taken) {
   const single = !dirName;
   const base = dirName ?? clean(path.parse(files[0]).name);
@@ -145,7 +160,7 @@ async function lesson(files, dirName, topicSlug, taken) {
     fs.copyFileSync(from, path.join(outDir, name));
     return BASE + `/files/${topicSlug}/${id}/${name}`.split('/').map(encodeURIComponent).join('/');
   };
-  let meta = {}, body = '';
+  let meta = {}, body = '', coverPdf = null;
   const intro = files.find((f) => single ? /\.md$/i.test(f) : path.basename(f).toLowerCase() === 'lesson.md');
   if (intro) {
     const raw = fs.readFileSync(intro, 'utf8').replace(/^\uFEFF/, '');
@@ -166,10 +181,10 @@ async function lesson(files, dirName, topicSlug, taken) {
     if (url) links[name] = url;
     const part = { kind, title, download: url, ext: ext.toUpperCase() };
     if (!url) { part.tooBig = true; warn(`${rel(f)} is larger than 25 MB, so it cannot be opened on the site. Compress it, or link to it from lesson.md.`); }
-    if (kind === 'pdf' && url) { part.pdf = url; Object.assign(part, await pdfInfo(f)); }
+    if (kind === 'pdf' && url) { part.pdf = url; coverPdf ??= f; Object.assign(part, await pdfInfo(f)); }
     if (kind === 'slides' || kind === 'document') {
       const pdf = toPdf(f);
-      if (pdf) { part.pdf = publish(pdf, `${stem}-${ext}.pdf`); if (part.pdf) Object.assign(part, await pdfInfo(pdf)); }
+      if (pdf) { coverPdf ??= pdf; part.pdf = publish(pdf, `${stem}-${ext}.pdf`); if (part.pdf) Object.assign(part, await pdfInfo(pdf)); }
     }
     if (kind === 'notebook') part.html = notebook(f);
     if (['image', 'audio', 'video', 'interactive'].includes(kind)) part.url = url;
@@ -188,6 +203,7 @@ async function lesson(files, dirName, topicSlug, taken) {
     id, title: String(meta.title ?? titles[path.basename(files[0])] ?? (single ? plain(base) : nice(base))), description: String(meta.description ?? ''), level: String(meta.level ?? ''), minutes: meta.minutes ?? null, pages: parts.reduce((n, p) => n + (p.pages ?? 0), 0),
     intro: body.trim() ? markdown(body, links) : '', links: (meta.links ?? []).map((l) => ({ title: String(l.title ?? l.url ?? l), url: String(l.url ?? l) })),
     kinds: [...new Set([...(body.trim() ? [LABELS.notes] : []), ...parts.map((p) => p.label)])], parts,
+    added: files.map(addedOn).filter(Boolean).sort().pop() ?? null, _cover: coverPdf,
   };
 }
 
@@ -234,8 +250,32 @@ for (const [i, g] of (site.groups ?? []).entries()) {
 }
 const rest = topics.filter((t) => !placed.has(t.slug));
 if (rest.length) groups.push({ title: groups.length ? 'More shelves' : 'Shelves', description: '', color: 'slate', topics: rest.map((t) => t.slug) });
+// Fresh off the press: the newest lessons. A lesson is New for new_days days, unless it came before new_since.
+const today = new Date().toISOString().slice(0, 10);
+const ago = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+const since = site.new_since ? String(site.new_since) : '0000';
+const newDays = Number(site.new_days ?? 14);
+const all = topics.flatMap((t) => t.lessons.map((l) => ({ t, l })));
+all.sort((a, b) => (b.l.added ?? '').localeCompare(a.l.added ?? '') || sort(a.l.title, b.l.title));
+const COVERS = path.join(ROOT, 'public/covers');
+fs.rmSync(COVERS, { recursive: true, force: true });
+let poppler = null;
+const cover = (l, slugT) => {
+  if (!l._cover) return '';
+  poppler ??= (() => { try { execFileSync('pdftoppm', ['-v'], { stdio: 'ignore' }); return true; } catch { return false; } })();
+  if (!poppler) return '';
+  fs.mkdirSync(COVERS, { recursive: true });
+  const out = path.join(COVERS, `${slugT}-${l.id}`);
+  try { execFileSync('pdftoppm', ['-f', '1', '-l', '1', '-jpeg', '-jpegopt', 'quality=80', '-scale-to', '480', '-singlefile', l._cover, out], { stdio: 'ignore', timeout: 60000 }); return `${BASE}/covers/${slugT}-${l.id}.jpg`; }
+  catch { return ''; }
+};
+const isNew = (l) => !!l.added && l.added >= since && l.added >= ago(newDays);
+const fresh = all.slice(0, Number(site.fresh_count ?? 6)).map(({ t, l }) => ({ topic: t.slug, topicTitle: t.title, color: t.color, icon: t.icon, id: l.id, title: l.title, added: l.added, pages: l.pages, kinds: l.kinds, isNew: isNew(l), cover: cover(l, t.slug) }));
+const recent = all.filter(({ l }) => isNew(l)).map(({ t, l }) => ({ topic: t.slug, topicTitle: t.title, color: t.color, icon: t.icon, id: l.id, title: l.title, added: l.added, pages: l.pages, kinds: l.kinds }));
+const newThisWeek = all.filter(({ l }) => isNew(l) && l.added >= ago(7)).length;
+for (const t of topics) for (const l of t.lessons) delete l._cover;
 fs.mkdirSync(path.join(ROOT, 'src/generated'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'src/generated/library.json'), JSON.stringify({ site: { title: site.title, tagline: site.tagline, intro: site.intro ?? '', repo: site.repo ?? '', photo: site.photo ?? '', photoAlt: site.photo_alt ?? '', photoCaption: site.photo_caption ?? '' }, topics, groups }));
+fs.writeFileSync(path.join(ROOT, 'src/generated/library.json'), JSON.stringify({ site: { title: site.title, tagline: site.tagline, intro: site.intro ?? '', repo: site.repo ?? '', photo: site.photo ?? '', photoAlt: site.photo_alt ?? '', photoCaption: site.photo_caption ?? '', newDays }, topics, groups, fresh, recent, newThisWeek, built: today }));
 for (const d of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) {
   const from = path.join(ROOT, 'node_modules/pdfjs-dist', d);
   if (fs.existsSync(from)) fs.cpSync(from, path.join(ROOT, 'public/pdfjs', d), { recursive: true });

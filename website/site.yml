@@ -7,6 +7,12 @@ intro: Pick a topic and start. Short visual guides and slide decks on money, per
 photo: family.jpg
 photo_alt: "The four of us standing together in front of a big cruise ship at the port in Nassau, Bahamas: two teenage boys and their parents, in summer clothes and sunglasses"
 photo_caption: Learning and growing together
+
+# Fresh off the press on the home page: how many of the newest lessons to show, and how many days a
+# lesson keeps its New tag. Lessons added before new_since (the first big upload) are never tagged New.
+fresh_count: 6
+new_days: 14
+new_since: 2026-12-24
 # Optional. Shown as a small link at the bottom of the home page.
 repo: https://github.com/mlvats/claude-generated-learnings
 

@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 10 * * *' # daily, so New tags drop off on time
 concurrency:
   group: publish
   cancel-in-progress: true
@@ -20,6 +22,7 @@ jobs:
       run: { working-directory: website }
     steps:
       - uses: actions/checkout@v7
+        with: { fetch-depth: 0 } # full history, for the dates in Fresh off the press
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm, cache-dependency-path: website/package-lock.json }
       - id: pages
@@ -34,7 +37,7 @@ jobs:
       - name: Install the slide converter
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends libreoffice-impress libreoffice-writer fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-impress libreoffice-writer poppler-utils fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
