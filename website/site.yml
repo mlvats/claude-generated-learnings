@@ -1,50 +1,64 @@
 # The name shown at the top of the site.
-title: My Learning Library
-tagline: Pick a book off the stack and start.
+title: Learn and Grow
+tagline: Learn and grow, together
 # Optional. A line under the tagline on the home page.
-intro: Visual guides and slide decks on money, growing as a person, health, and the tech and AI behind today's world.
+intro: Pick a topic and start. Short visual guides and slide decks on money, personal growth, health, and the tech and AI behind today's world.
+# Optional. A photo for the top of the home page, from website/public, and its description.
+photo: family.jpg
+photo_alt: "The four of us standing together in front of a big cruise ship at the port in Nassau, Bahamas: two teenage boys and their parents, in summer clothes and sunglasses"
+photo_caption: Learning and growing together
 # Optional. Shown as a small link at the bottom of the home page.
 repo: https://github.com/mlvats/claude-generated-learnings
 
 # Optional. Topic folders not listed here still appear, with a name made from the folder.
 # Colors: green, blue, plum, marigold, teal, slate, rose, coral
+# Icons: chart, sprout, heart, code, shield, network, chat, robot, gear
 topics:
   01-LLMs-and-RAG:
     title: LLMs and RAG
     description: How language models work, how to prompt them, and how to connect them to your own data.
     color: blue
+    icon: chat
   02-AI-Agents:
     title: AI agents
     description: Agent patterns, memory, MCP and the tools for building them.
     color: plum
+    icon: robot
   03-AI-Engineering-and-Governance:
     title: AI engineering and governance
     description: Testing, monitoring, securing and paying for AI in real use.
     color: teal
+    icon: gear
   04-ML-Foundations:
     title: ML foundations
     description: Machine learning from zero, from neural networks to system design.
     color: green
+    icon: network
   05-Software-Engineering:
     title: Software engineering
     description: How computers, APIs, containers and large systems work.
     color: slate
+    icon: code
   06-Networking-and-Security:
     title: Networking and security
     description: Networks, encryption, logins and staying safe on the web.
     color: marigold
+    icon: shield
   07-Finance-and-Trading:
     title: Finance and trading
-    description: Money basics, investing, trading and taxes.
+    description: Money basics, investing, trading and taxes, plus the classic money books.
     color: green
+    icon: chart
   08-Personal-Development:
     title: Personal development
     description: Clear thinking, planning and working well.
     color: rose
+    icon: sprout
   09-Health-and-Fitness:
     title: Health and fitness
-    description: Sleep, food, movement and feeling good.
+    description: Sleep, food, movement and feeling good. A new topic, ready for its first guides.
     color: coral
+    icon: heart
 
 # Optional. Sections on the home page, in order, each with its topic folders in order.
 # A topic folder not listed in any section appears at the end under "More shelves".

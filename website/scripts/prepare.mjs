@@ -221,7 +221,7 @@ for (const d of fs.readdirSync(SRC, { withFileTypes: true }).sort((a, b) => sort
     if (!g.dir) g.files.sort((a, b) => /\.pptx?$/i.test(a) - /\.pptx?$/i.test(b)); // guide first, slides second
     lessons.push(await lesson(g.files, g.dir ?? null, s, taken));
   }
-  topics.push({ folder: d.name, slug: s, title: String(meta.title ?? nice(d.name)), description: String(meta.description ?? ''), color: meta.color ?? COLORS[topics.length % COLORS.length], order: meta.order ?? 999, lessons });
+  topics.push({ folder: d.name, slug: s, title: String(meta.title ?? nice(d.name)), description: String(meta.description ?? ''), color: meta.color ?? COLORS[topics.length % COLORS.length], icon: String(meta.icon ?? ''), order: meta.order ?? 999, lessons });
 }
 topics.sort((a, b) => a.order - b.order);
 // Home page sections from site.yml. Topics that no section lists go in a last "More shelves" section.
@@ -235,7 +235,7 @@ for (const [i, g] of (site.groups ?? []).entries()) {
 const rest = topics.filter((t) => !placed.has(t.slug));
 if (rest.length) groups.push({ title: groups.length ? 'More shelves' : 'Shelves', description: '', color: 'slate', topics: rest.map((t) => t.slug) });
 fs.mkdirSync(path.join(ROOT, 'src/generated'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'src/generated/library.json'), JSON.stringify({ site: { title: site.title, tagline: site.tagline, intro: site.intro ?? '', repo: site.repo ?? '' }, topics, groups }));
+fs.writeFileSync(path.join(ROOT, 'src/generated/library.json'), JSON.stringify({ site: { title: site.title, tagline: site.tagline, intro: site.intro ?? '', repo: site.repo ?? '', photo: site.photo ?? '', photoAlt: site.photo_alt ?? '', photoCaption: site.photo_caption ?? '' }, topics, groups }));
 for (const d of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) {
   const from = path.join(ROOT, 'node_modules/pdfjs-dist', d);
   if (fs.existsSync(from)) fs.cpSync(from, path.join(ROOT, 'public/pdfjs', d), { recursive: true });

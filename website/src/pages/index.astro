@@ -1,68 +1,84 @@
 ---
 import Base from '../layouts/Base.astro';
 import lib from '../generated/library.json';
-const seed = (s) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
-const shape = (l) => { const n = seed(l.id), w = 84 + (n % 5) * 4; return `--w:${w}%;--x:${((n >>> 3) % 3) * (100 - w) / 2}%;--h:${3 + Math.min(l.parts.length, 6) * 0.3}rem`; };
-const MAX = 7;
 const B = import.meta.env.BASE_URL;
 const bySlug = Object.fromEntries(lib.topics.map((t) => [t.slug, t]));
-const groups = (lib.groups ?? [{ title: 'Shelves', description: '', color: 'slate', topics: lib.topics.map((t) => t.slug) }])
+const groups = (lib.groups ?? [{ title: 'Topics', description: '', color: 'slate', topics: lib.topics.map((t) => t.slug) }])
   .map((g) => ({ ...g, topics: g.topics.map((s) => bySlug[s]).filter(Boolean) }));
 const lessons = lib.topics.reduce((n, t) => n + t.lessons.length, 0);
-const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-// Spines for the shelf drawing at the top: a few from each section, in section order.
-const spines = groups.flatMap((g) => g.topics.flatMap((t) => t.lessons.slice(0, 2).map((l) => ({ t, l })))).slice(0, 16);
+const count = (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
+// Simple line icons, 24 by 24. A topic picks one with "icon:" in site.yml.
+const ICONS = {
+  chart: '<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/>',
+  sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2.5-6-7-6 0 4 2.5 7 7 6z"/>',
+  heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M7 12h3l1.5-3 2 5 1.5-2H17"/>',
+  code: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/>',
+  shield: '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  network: '<circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M7 7.8l3.2 3.2M7 16.2l3.2-3.2M14 11l3.2-3.2M14 13l3.2 3.2"/>',
+  chat: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-4 3v-3a2 2 0 0 1-2-2z"/><path d="M12 7.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>',
+  robot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M3 12v3M21 12v3"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+};
+const icon = (t) => ICONS[t.icon] ?? ICONS.book;
 ---
 <Base>
-  <section class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">For me and my family</p>
-      <h1>{lib.site.title}</h1>
-      <p class="lead">{lib.site.tagline}{lib.site.intro && <> {lib.site.intro}</>}</p>
-      <p class="resume" hidden><a class="button" href={B}></a></p>
-      <dl class="stats">
-        <div><dt>Lessons</dt><dd>{lessons}</dd></div>
-        <div><dt>Shelves</dt><dd>{lib.topics.length}</dd></div>
-        <div><dt>Sections</dt><dd>{groups.length}</dd></div>
-      </dl>
+  <div class="home">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Our family's learning space</p>
+        <h1>{lib.site.tagline}</h1>
+        {lib.site.intro && <p class="lead">{lib.site.intro}</p>}
+        <p class="resume" hidden><a class="button" href={B}></a></p>
+        <dl class="stats">
+          <div><dt>Lessons</dt><dd>{lessons}</dd></div>
+          <div><dt>Topics</dt><dd>{lib.topics.length}</dd></div>
+          <div><dt>Areas</dt><dd>{groups.length}</dd></div>
+        </dl>
+      </div>
+      {lib.site.photo && <figure class="photo">
+        <img src={`${B}${lib.site.photo}`} alt={lib.site.photoAlt} width="1000" height="815">
+        {lib.site.photoCaption && <figcaption>{lib.site.photoCaption}</figcaption>}
+      </figure>}
+    </section>
+
+    <nav class="jump" aria-label="Jump to a topic">
+      <span>Jump in:</span>
+      {groups.flatMap((g) => g.topics).map((t) => <a href={`${B}${t.slug}/`} data-color={t.color}><i aria-hidden="true"></i>{t.title}</a>)}
+    </nav>
+
+    {lib.topics.length === 0 && <div class="empty"><h2>No topics yet</h2><p>Add a numbered folder such as <code>09-History</code> to the repository and put a file in it.</p></div>}
+
+    <div class="intro-head">
+      <h2>What would you like to learn today?</h2>
+      <p>{groups.length === 1 ? 'Pick the topic' : `${groups.length} areas, ${lib.topics.length} topics. Pick the one`} that sparks your curiosity.</p>
     </div>
-    <ul class="spines" aria-label="A few lessons to start with">
-      {spines.map(({ t, l }) => <li data-color={t.color} style={`--sh:${62 + (seed(l.id) % 38)}%`}><a href={`${B}${t.slug}/${l.id}/`} data-lesson={`${t.slug}/${l.id}`}><span>{l.title}</span></a></li>)}
-    </ul>
-  </section>
 
-  {lib.topics.length === 0 && <div class="empty"><h2>No topics yet</h2><p>Add a numbered folder such as <code>09-History</code> to the repository and put a file in it.</p></div>}
-
-  {groups.map((g, gi) => <section class="group" data-color={g.color}>
-    <header class="group-head">
-      <span class="badge" aria-hidden="true">{gi + 1}</span>
-      <div><h2>{g.title}</h2>{g.description && <p>{g.description}</p>}</div>
-    </header>
-    <div class="stacks">
-      {g.topics.map((t) => t.lessons.length === 0
-        ? <section class="shelf soon" data-color={t.color}>
-            <div class="soon-box"><span>Coming soon</span></div>
+    {groups.map((g, gi) => <section class="group" data-color={g.color}>
+      <header class="group-head">
+        <span class="badge" aria-hidden="true">{gi + 1}</span>
+        <div><h2>{g.title}</h2>{g.description && <p>{g.description}</p>}</div>
+      </header>
+      <div class="cards">
+        {g.topics.map((t) => <a class={t.lessons.length ? 'topic' : 'topic soon'} href={`${B}${t.slug}/`} data-color={t.color}>
+          <span class="title-row">
+            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icon(t)}></svg></span>
             <h3>{t.title}</h3>
-            {t.description && <p>{t.description}</p>}
-            <p class="small">New guides will appear here as they are added.</p>
-          </section>
-        : <section class="shelf" data-color={t.color}>
-            <ul class="pile">{t.lessons.slice(0, MAX).map((l) => <li style={shape(l)}><a class="book" data-lesson={`${t.slug}/${l.id}`} href={`${B}${t.slug}/${l.id}/`}><span>{l.title}<span class="state" hidden style="position:absolute;clip-path:inset(50%)"> (finished)</span></span></a></li>)}</ul>
-            <h3><a href={`${B}${t.slug}/`}>{t.title}</a></h3>
-            {t.description && <p>{t.description}</p>}
-            <p class="small"><a href={`${B}${t.slug}/`}>{t.lessons.length > MAX ? `See all ${t.lessons.length} lessons` : count(t.lessons.length, 'lesson', 'lessons')}</a></p>
-          </section>)}
-    </div>
-  </section>)}
+          </span>
+          {t.description && <span class="desc">{t.description}</span>}
+          <span class="count">{t.lessons.length ? count(t.lessons.length) : 'Coming soon'}</span>
+        </a>)}
+      </div>
+    </section>)}
 
-  <footer class="foot">
-    <span>{lib.site.title} · made for me and my family</span>
-    {lib.site.repo && <a href={lib.site.repo}>Files on GitHub</a>}
-  </footer>
+    <footer class="foot">
+      <span>{lib.site.title} · made for our family</span>
+      {lib.site.repo && <a href={lib.site.repo}>Files on GitHub</a>}
+    </footer>
+  </div>
 </Base>
 <script>
-  import { load, paint } from '../scripts/progress';
-  paint();
+  import { load } from '../scripts/progress';
   const last = load().last;
   if (last) { const p = document.querySelector<HTMLElement>('.resume')!; const a = p.querySelector('a')!; a.href = last.url; a.textContent = `Continue ${last.title}`; p.hidden = false; }
 </script>
