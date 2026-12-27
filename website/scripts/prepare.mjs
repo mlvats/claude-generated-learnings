@@ -15,7 +15,7 @@ const SRC = path.join(ROOT, '..');
 const OUT = path.join(ROOT, 'public/files');
 const CACHE = path.join(ROOT, '.cache');
 const LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one file
-const COLORS = ['green', 'blue', 'plum', 'marigold', 'teal', 'slate'];
+const COLORS = ['green', 'blue', 'plum', 'marigold', 'teal', 'slate', 'rose', 'coral'];
 const KINDS = {
   pdf: 'pdf', pptx: 'slides', ppt: 'slides', odp: 'slides', docx: 'document', doc: 'document', odt: 'document',
   ipynb: 'notebook', html: 'interactive', htm: 'interactive', md: 'notes',
@@ -221,11 +221,21 @@ for (const d of fs.readdirSync(SRC, { withFileTypes: true }).sort((a, b) => sort
     if (!g.dir) g.files.sort((a, b) => /\.pptx?$/i.test(a) - /\.pptx?$/i.test(b)); // guide first, slides second
     lessons.push(await lesson(g.files, g.dir ?? null, s, taken));
   }
-  topics.push({ slug: s, title: String(meta.title ?? nice(d.name)), description: String(meta.description ?? ''), color: meta.color ?? COLORS[topics.length % COLORS.length], order: meta.order ?? 999, lessons });
+  topics.push({ folder: d.name, slug: s, title: String(meta.title ?? nice(d.name)), description: String(meta.description ?? ''), color: meta.color ?? COLORS[topics.length % COLORS.length], order: meta.order ?? 999, lessons });
 }
 topics.sort((a, b) => a.order - b.order);
+// Home page sections from site.yml. Topics that no section lists go in a last "More shelves" section.
+const groups = [], placed = new Set();
+for (const [i, g] of (site.groups ?? []).entries()) {
+  if (g.color && !COLORS.includes(g.color)) stop(`site.yml, section ${i + 1}: color must be one of ${COLORS.join(', ')}.`);
+  const list = (g.topics ?? []).map((f) => { const t = topics.find((x) => x.folder === f); if (!t) warn(`site.yml, section "${g.title}": there is no topic folder named ${f}.`); return t; }).filter(Boolean).filter((t) => !placed.has(t.slug));
+  list.forEach((t) => placed.add(t.slug));
+  if (list.length) groups.push({ title: String(g.title ?? `Section ${i + 1}`), description: String(g.description ?? ''), color: g.color ?? list[0].color, topics: list.map((t) => t.slug) });
+}
+const rest = topics.filter((t) => !placed.has(t.slug));
+if (rest.length) groups.push({ title: groups.length ? 'More shelves' : 'Shelves', description: '', color: 'slate', topics: rest.map((t) => t.slug) });
 fs.mkdirSync(path.join(ROOT, 'src/generated'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'src/generated/library.json'), JSON.stringify({ site: { title: site.title, tagline: site.tagline }, topics }));
+fs.writeFileSync(path.join(ROOT, 'src/generated/library.json'), JSON.stringify({ site: { title: site.title, tagline: site.tagline, intro: site.intro ?? '', repo: site.repo ?? '' }, topics, groups }));
 for (const d of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) {
   const from = path.join(ROOT, 'node_modules/pdfjs-dist', d);
   if (fs.existsSync(from)) fs.cpSync(from, path.join(ROOT, 'public/pdfjs', d), { recursive: true });

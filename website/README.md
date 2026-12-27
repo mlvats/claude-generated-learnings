@@ -56,7 +56,7 @@ cards:
     back: A number that says how wrong the model is.
 ```
 
-Change the site name in `site.yml`. Topic colors: green, blue, plum, marigold, teal, slate.
+Change the site name in `site.yml`. Topic colors: green, blue, plum, marigold, teal, slate, rose, coral. Home page sections are set under `groups:` in `site.yml`.
 
 ## Turn it on
 

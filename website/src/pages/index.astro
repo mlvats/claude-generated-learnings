@@ -5,18 +5,60 @@ const seed = (s) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7)
 const shape = (l) => { const n = seed(l.id), w = 84 + (n % 5) * 4; return `--w:${w}%;--x:${((n >>> 3) % 3) * (100 - w) / 2}%;--h:${3 + Math.min(l.parts.length, 6) * 0.3}rem`; };
 const MAX = 7;
 const B = import.meta.env.BASE_URL;
+const bySlug = Object.fromEntries(lib.topics.map((t) => [t.slug, t]));
+const groups = (lib.groups ?? [{ title: 'Shelves', description: '', color: 'slate', topics: lib.topics.map((t) => t.slug) }])
+  .map((g) => ({ ...g, topics: g.topics.map((s) => bySlug[s]).filter(Boolean) }));
+const lessons = lib.topics.reduce((n, t) => n + t.lessons.length, 0);
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+// Spines for the shelf drawing at the top: a few from each section, in section order.
+const spines = groups.flatMap((g) => g.topics.flatMap((t) => t.lessons.slice(0, 2).map((l) => ({ t, l })))).slice(0, 16);
 ---
 <Base>
-  <div class="opening"><h1>{lib.site.tagline ?? lib.site.title}</h1><p class="resume" hidden><a class="button" href={B}></a></p></div>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">For me and my family</p>
+      <h1>{lib.site.title}</h1>
+      <p class="lead">{lib.site.tagline}{lib.site.intro && <> {lib.site.intro}</>}</p>
+      <p class="resume" hidden><a class="button" href={B}></a></p>
+      <dl class="stats">
+        <div><dt>Lessons</dt><dd>{lessons}</dd></div>
+        <div><dt>Shelves</dt><dd>{lib.topics.length}</dd></div>
+        <div><dt>Sections</dt><dd>{groups.length}</dd></div>
+      </dl>
+    </div>
+    <ul class="spines" aria-label="A few lessons to start with">
+      {spines.map(({ t, l }) => <li data-color={t.color} style={`--sh:${62 + (seed(l.id) % 38)}%`}><a href={`${B}${t.slug}/${l.id}/`} data-lesson={`${t.slug}/${l.id}`}><span>{l.title}</span></a></li>)}
+    </ul>
+  </section>
+
   {lib.topics.length === 0 && <div class="empty"><h2>No topics yet</h2><p>Add a numbered folder such as <code>09-History</code> to the repository and put a file in it.</p></div>}
-  <div class="stacks">
-    {lib.topics.map((t) => <section class="shelf" data-color={t.color}>
-      <ul class="pile">{t.lessons.slice(0, MAX).map((l) => <li style={shape(l)}><a class="book" data-lesson={`${t.slug}/${l.id}`} href={`${B}${t.slug}/${l.id}/`}><span>{l.title}<span class="state" hidden style="position:absolute;clip-path:inset(50%)"> (finished)</span></span></a></li>)}</ul>
-      <h2><a href={`${B}${t.slug}/`}>{t.title}</a></h2>
-      {t.description && <p>{t.description}</p>}
-      {t.lessons.length > MAX && <p><a href={`${B}${t.slug}/`}>See all {t.lessons.length} lessons</a></p>}
-    </section>)}
-  </div>
+
+  {groups.map((g, gi) => <section class="group" data-color={g.color}>
+    <header class="group-head">
+      <span class="badge" aria-hidden="true">{gi + 1}</span>
+      <div><h2>{g.title}</h2>{g.description && <p>{g.description}</p>}</div>
+    </header>
+    <div class="stacks">
+      {g.topics.map((t) => t.lessons.length === 0
+        ? <section class="shelf soon" data-color={t.color}>
+            <div class="soon-box"><span>Coming soon</span></div>
+            <h3>{t.title}</h3>
+            {t.description && <p>{t.description}</p>}
+            <p class="small">New guides will appear here as they are added.</p>
+          </section>
+        : <section class="shelf" data-color={t.color}>
+            <ul class="pile">{t.lessons.slice(0, MAX).map((l) => <li style={shape(l)}><a class="book" data-lesson={`${t.slug}/${l.id}`} href={`${B}${t.slug}/${l.id}/`}><span>{l.title}<span class="state" hidden style="position:absolute;clip-path:inset(50%)"> (finished)</span></span></a></li>)}</ul>
+            <h3><a href={`${B}${t.slug}/`}>{t.title}</a></h3>
+            {t.description && <p>{t.description}</p>}
+            <p class="small"><a href={`${B}${t.slug}/`}>{t.lessons.length > MAX ? `See all ${t.lessons.length} lessons` : count(t.lessons.length, 'lesson', 'lessons')}</a></p>
+          </section>)}
+    </div>
+  </section>)}
+
+  <footer class="foot">
+    <span>{lib.site.title} · made for me and my family</span>
+    {lib.site.repo && <a href={lib.site.repo}>Files on GitHub</a>}
+  </footer>
 </Base>
 <script>
   import { load, paint } from '../scripts/progress';

@@ -1,9 +1,13 @@
 # The name shown at the top of the site.
 title: My Learning Library
 tagline: Pick a book off the stack and start.
+# Optional. A line under the tagline on the home page.
+intro: Visual guides and slide decks on money, growing as a person, health, and the tech and AI behind today's world.
+# Optional. Shown as a small link at the bottom of the home page.
+repo: https://github.com/mlvats/claude-generated-learnings
 
 # Optional. Topic folders not listed here still appear, with a name made from the folder.
-# Colors: green, blue, plum, marigold, teal, slate
+# Colors: green, blue, plum, marigold, teal, slate, rose, coral
 topics:
   01-LLMs-and-RAG:
     title: LLMs and RAG
@@ -36,7 +40,27 @@ topics:
   08-Personal-Development:
     title: Personal development
     description: Clear thinking, planning and working well.
-    color: plum
+    color: rose
+  09-Health-and-Fitness:
+    title: Health and fitness
+    description: Sleep, food, movement and feeling good.
+    color: coral
+
+# Optional. Sections on the home page, in order, each with its topic folders in order.
+# A topic folder not listed in any section appears at the end under "More shelves".
+groups:
+  - title: Money and life
+    description: Building wealth, thinking clearly and staying healthy.
+    color: green
+    topics: [07-Finance-and-Trading, 08-Personal-Development, 09-Health-and-Fitness]
+  - title: How tech works
+    description: Software, networks and keeping things secure.
+    color: slate
+    topics: [05-Software-Engineering, 06-Networking-and-Security]
+  - title: AI, start to finish
+    description: From machine learning basics to AI agents in real use.
+    color: blue
+    topics: [04-ML-Foundations, 01-LLMs-and-RAG, 02-AI-Agents, 03-AI-Engineering-and-Governance]
 
 # Optional. A nicer title for a file, when its name doesn't read well.
 titles:
