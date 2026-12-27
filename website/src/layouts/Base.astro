@@ -1,0 +1,23 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import 'katex/dist/katex.min.css';
+import '../styles/site.css';
+import lib from '../generated/library.json';
+const { title, search = true } = Astro.props;
+const B = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href={`${B}favicon.svg`}><title>{title ? `${title} | ${lib.site.title}` : lib.site.title}</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="name" href={B}><img src={`${B}favicon.svg`} alt="">{lib.site.title}</a>
+  {search && <form class="find" action={`${B}search/`} role="search"><input type="search" name="q" aria-label="Search lessons, slides and PDFs" placeholder="Search lessons, slides and PDFs"><button>Search</button></form>}
+</header>
+<main id="main" class="wrap"><slot /></main>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "name": "learning-library",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-materials": "node scripts/prepare.mjs",
+    "dev": "node scripts/prepare.mjs && astro dev",
+    "build": "node scripts/prepare.mjs && astro build && pagefind --site dist",
+    "preview": "npm run build && astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "astro": "^7.5.3",
+    "katex": "^0.18.10",
+    "marked": "^18.4.4",
+    "marked-katex-extension": "^5.1.13",
+    "pagefind": "^1.6.0",
+    "pdfjs-dist": "^6.5.438",
+    "wrangler": "^4.177.0",
+    "yaml": "^2.9.1"
+  }
+}

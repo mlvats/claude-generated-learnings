@@ -1,0 +1,46 @@
+# The name shown at the top of the site.
+title: My Learning Library
+tagline: Pick a book off the stack and start.
+
+# Optional. Topic folders not listed here still appear, with a name made from the folder.
+# Colors: green, blue, plum, marigold, teal, slate
+topics:
+  01-LLMs-and-RAG:
+    title: LLMs and RAG
+    description: How language models work, how to prompt them, and how to connect them to your own data.
+    color: blue
+  02-AI-Agents:
+    title: AI agents
+    description: Agent patterns, memory, MCP and the tools for building them.
+    color: plum
+  03-AI-Engineering-and-Governance:
+    title: AI engineering and governance
+    description: Testing, monitoring, securing and paying for AI in real use.
+    color: teal
+  04-ML-Foundations:
+    title: ML foundations
+    description: Machine learning from zero, from neural networks to system design.
+    color: green
+  05-Software-Engineering:
+    title: Software engineering
+    description: How computers, APIs, containers and large systems work.
+    color: slate
+  06-Networking-and-Security:
+    title: Networking and security
+    description: Networks, encryption, logins and staying safe on the web.
+    color: marigold
+  07-Finance-and-Trading:
+    title: Finance and trading
+    description: Money basics, investing, trading and taxes.
+    color: green
+  08-Personal-Development:
+    title: Personal development
+    description: Clear thinking, planning and working well.
+    color: plum
+
+# Optional. A nicer title for a file, when its name doesn't read well.
+titles:
+  How-Neural-Networks-Work-y-ax-b-Learning-Guide.pdf: "How neural networks work: y = ax + b"
+  Should-You-Just-Buy-the-SP500-Learning-Guide.pdf: Should you just buy the S&P 500?
+  JPMorgan-33-Value-Picks-Explained-thefinanceguyyy.pdf: JPMorgan 33 value picks explained
+  JPMorgan-33-Value-Stocks-2027-nolimitgains.pdf: JPMorgan 33 value stocks 2027

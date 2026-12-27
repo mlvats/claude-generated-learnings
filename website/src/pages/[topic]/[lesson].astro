@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import lib from '../../generated/library.json';
+export const getStaticPaths = () => lib.topics.flatMap((t) => t.lessons.map((l, i) => ({ params: { topic: t.slug, lesson: l.id }, props: { t, l, next: t.lessons[i + 1] } })));
+const { t, l, next } = Astro.props;
+const key = `${t.slug}/${l.id}`;
+const B = import.meta.env.BASE_URL;
+---
+<Base title={l.title}>
+  <article data-pagefind-body data-color={t.color} id="lesson" data-key={key} data-title={l.title}>
+    <div class="head">
+      <a class="back" href={`${B}${t.slug}/`} data-pagefind-filter="topic">{t.title}</a>
+      <h1 data-pagefind-meta="title">{l.title}</h1>
+      {l.description && <p>{l.description}</p>}
+      {(l.level || l.minutes) && <p class="small">{[l.level, l.minutes && `About ${l.minutes} minutes`].filter(Boolean).join('. ')}</p>}
+      <div hidden>{l.kinds.map((k) => <span data-pagefind-filter="type">{k}</span>)}</div>
+    </div>
+    <div class="lesson">
+      <div>
+        {l.intro && <section class="part prose-part"><div class="prose" set:html={l.intro} /></section>}
+        {l.parts.map((p) => <section class="part" id={p.id}>
+          <header data-pagefind-ignore><h2>{p.title}</h2><div class="actions">
+            {p.pdf && <a href={p.pdf} target="_blank" rel="noopener">Open full screen</a>}
+            {p.kind === 'interactive' && <a href={p.url} target="_blank" rel="noopener">Open full screen</a>}
+            {p.download && p.kind !== 'interactive' && <a href={p.download} download>Download {p.ext}</a>}
+          </div></header>
+          {p.tooBig && !p.pdf && <p>This file is over 25 MB, so it isn’t on the site. Find it in the GitHub repository.</p>}
+          {p.pdf && <div class:list={['viewer', { deck: p.kind === 'slides' }]} data-pdf={p.pdf} data-deck={p.kind === 'slides' ? '' : undefined} data-name={p.title}>
+            <div class="pages" tabindex="0" role="group" aria-label={p.title} data-pagefind-ignore><p>Loading…</p></div>
+            {p.kind === 'slides' && <div class="pager" data-pagefind-ignore><button class="quiet" data-go="-1">Previous</button><span aria-live="polite"></span><button data-go="1">Next</button></div>}
+          </div>}
+          {p.pdf && p.text?.some(Boolean) && <details><summary data-pagefind-ignore>Read as plain text</summary><div class="words" tabindex="0">{p.text.join('\n\n')}</div></details>}
+          {p.html && <div class={p.kind === 'notes' ? 'prose' : ''} set:html={p.html} />}
+          {p.kind === 'interactive' && p.url && <iframe class="live" src={p.url} title={p.title} height="480"></iframe>}
+          {p.embed && <iframe class="film" src={p.embed} title={p.title} loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>}
+          {p.kind === 'image' && <img src={p.url} alt={p.title} loading="lazy">}
+          {p.kind === 'audio' && <audio controls preload="metadata" src={p.url}></audio>}
+          {p.kind === 'video' && p.url && <video controls preload="metadata" src={p.url}></video>}
+          {p.kind === 'quiz' && <form class="quiz" data-id={`${key}#${p.id}`}>
+            <p class="best small" data-pagefind-ignore hidden></p>
+            {p.questions.map((q, i) => <fieldset data-answer={q.answer}><legend>{q.question}</legend>
+              {q.options.map((o, j) => <label class="opt"><input type="radio" name={`${p.id}-${i}`} value={j}><span>{o}</span></label>)}
+              <p class="why" hidden data-pagefind-ignore>{q.why}</p></fieldset>)}
+            <button data-pagefind-ignore>Check answers</button> <button type="reset" class="quiet" hidden data-pagefind-ignore>Try again</button>
+            <p class="result" role="status" data-pagefind-ignore></p>
+          </form>}
+          {p.kind === 'flashcards' && <div class="cards" data-cards={JSON.stringify(p.cards)}>
+            <button class="card" data-pagefind-ignore aria-live="polite"></button>
+            <div class="pager" data-pagefind-ignore><button class="quiet" data-go="-1">Previous</button><span></span><button data-go="1">Next</button></div>
+            <div hidden>{p.cards.map((c) => <p>{c.front}: {c.back}</p>)}</div></div>}
+        </section>)}
+        {l.links.length > 0 && <section class="part"><header><h2>Go further</h2></header><ul>{l.links.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.title}</a></li>)}</ul></section>}
+        <div class="end" data-pagefind-ignore><button class="finish">Mark as finished</button>{next ? <a href={`${B}${t.slug}/${next.id}/`}>Next lesson: {next.title}</a> : <a href={`${B}${t.slug}/`}>Back to {t.title}</a>}</div>
+      </div>
+      <nav class="side" aria-label="In this lesson" data-pagefind-ignore>
+        {l.parts.length > 1 && <><h2>In this lesson</h2><ul>{l.parts.map((p) => <li><a href={`#${p.id}`}>{p.title}</a></li>)}</ul></>}
+        <button class="finish mark">Mark as finished</button>
+      </nav>
+    </div>
+  </article>
+</Base>
+<script>import '../../scripts/lesson';</script>
