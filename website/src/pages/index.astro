@@ -1,26 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import lib from '../generated/library.json';
+import { topicIcon } from '../lib/icons';
 const B = import.meta.env.BASE_URL;
 const bySlug = Object.fromEntries(lib.topics.map((t) => [t.slug, t]));
 const groups = (lib.groups ?? [{ title: 'Topics', description: '', color: 'slate', topics: lib.topics.map((t) => t.slug) }])
   .map((g) => ({ ...g, topics: g.topics.map((s) => bySlug[s]).filter(Boolean) }));
 const lessons = lib.topics.reduce((n, t) => n + t.lessons.length, 0);
 const count = (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
-// Simple line icons, 24 by 24. A topic picks one with "icon:" in site.yml.
-const ICONS = {
-  chart: '<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/>',
-  sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2.5-6-7-6 0 4 2.5 7 7 6z"/>',
-  heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M7 12h3l1.5-3 2 5 1.5-2H17"/>',
-  code: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/>',
-  shield: '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
-  network: '<circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M7 7.8l3.2 3.2M7 16.2l3.2-3.2M14 11l3.2-3.2M14 13l3.2 3.2"/>',
-  chat: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-4 3v-3a2 2 0 0 1-2-2z"/><path d="M12 7.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>',
-  robot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M3 12v3M21 12v3"/>',
-  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
-  book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
-};
-const icon = (t) => ICONS[t.icon] ?? ICONS.book;
+const icon = (t) => topicIcon(t.icon);
 ---
 <Base>
   <div class="home">

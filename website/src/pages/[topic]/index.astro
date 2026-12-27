@@ -1,17 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
 import lib from '../../generated/library.json';
+import { lessonIcon, topicIcon } from '../../lib/icons';
 export const getStaticPaths = () => lib.topics.map((t) => ({ params: { topic: t.slug }, props: { t } }));
 const { t } = Astro.props;
 const B = import.meta.env.BASE_URL;
+const meta = (l) => [l.level, l.minutes ? `${l.minutes} minutes` : l.pages > 0 && `${l.pages} ${l.pages === 1 ? 'page' : 'pages'}`, l.kinds.join(' and ')].filter(Boolean).join(' · ');
+const svg = (paths) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 ---
 <Base title={t.title}>
-  <div class="head"><a class="back" href={B}>All topics</a><h1>{t.title}</h1>{t.description && <p>{t.description}</p>}</div>
-  {t.lessons.length === 0 && <p class="empty">No lessons here yet. Add files to this topic’s folder.</p>}
-  <ol class="rows" data-color={t.color}>{t.lessons.map((l) => <li data-lesson={`${t.slug}/${l.id}`}>
-    <h2><a href={`${B}${t.slug}/${l.id}/`}>{l.title}</a></h2>
-    {l.description && <p>{l.description}</p>}
-    <p class="small">{[l.level, l.minutes ? `${l.minutes} minutes` : l.pages > 0 && `${l.pages} ${l.pages === 1 ? 'page' : 'pages'}`, l.kinds.join(', ')].filter(Boolean).join('. ')}<strong class="state" hidden>. Finished</strong></p>
-  </li>)}</ol>
+  <div class="home topic-page" data-color={t.color}>
+    <a class="back" href={B}>All topics</a>
+    <header class="topic-head">
+      <span class="icon big" aria-hidden="true" set:html={svg(topicIcon(t.icon))}></span>
+      <div>
+        <h1>{t.title}</h1>
+        {t.description && <p>{t.description}</p>}
+        <p class="count">{t.lessons.length} {t.lessons.length === 1 ? 'lesson' : 'lessons'}</p>
+      </div>
+    </header>
+    {t.lessons.length === 0 && <p class="empty-dark">New guides will appear here as they are added.</p>}
+    <ol class="cards lesson-cards">{t.lessons.map((l) => <li>
+      <a class="topic lesson-card" data-lesson={`${t.slug}/${l.id}`} href={`${B}${t.slug}/${l.id}/`}>
+        <span class="title-row">
+          <span class="icon" aria-hidden="true" set:html={svg(lessonIcon(l.title, t.icon))}></span>
+          <h2>{l.title}</h2>
+        </span>
+        {l.description && <span class="desc">{l.description}</span>}
+        <span class="meta">{meta(l)}</span>
+        <span class="state done-tag" hidden>Finished</span>
+      </a>
+    </li>)}</ol>
+  </div>
 </Base>
 <script>import { paint } from '../../scripts/progress'; paint();</script>
