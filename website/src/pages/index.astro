@@ -62,7 +62,7 @@ const icon = (t) => ICONS[t.icon] ?? ICONS.book;
       <div class="cards">
         {g.topics.map((t) => <a class={t.lessons.length ? 'topic' : 'topic soon'} href={`${B}${t.slug}/`} data-color={t.color}>
           <span class="title-row">
-            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icon(t)}></svg></span>
+            <span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icon(t)}></svg></span>
             <h3>{t.title}</h3>
           </span>
           {t.description && <span class="desc">{t.description}</span>}
