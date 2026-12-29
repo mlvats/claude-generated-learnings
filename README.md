@@ -2,13 +2,13 @@
 
 Visually rich learning guides (PDF) and slide decks (PPTX), grouped by topic. Click any title to open it on GitHub.
 
-**145 files across 8 topics.**
+**146 files across 8 topics.**
 
 ## Contents
 
 - [LLMs and RAG](#llms-and-rag) (30)
 - [AI Agents](#ai-agents) (20)
-- [AI Engineering and Governance](#ai-engineering-and-governance) (12)
+- [AI Engineering and Governance](#ai-engineering-and-governance) (13)
 - [ML Foundations](#ml-foundations) (6)
 - [Software Engineering](#software-engineering) (10)
 - [Networking and Security](#networking-and-security) (13)
@@ -101,6 +101,7 @@ Folder: [`03-AI-Engineering-and-Governance/`](03-AI-Engineering-and-Governance/)
 | 10 | [How to Test AI Agents with Evals](03-AI-Engineering-and-Governance/How-to-Test-AI-Agents-with-Evals-Learning-Guide.pdf) | PDF |
 | 11 | [LLM Evals from Scratch](03-AI-Engineering-and-Governance/LLM-Evals-from-Scratch-Learning-Guide.pdf) | PDF |
 | 12 | [Spend Less on AI Cost Optimization](03-AI-Engineering-and-Governance/Spend-Less-on-AI-Cost-Optimization-Learning-Guide.pdf) | PDF |
+| 13 | [The Software Factory Explained](03-AI-Engineering-and-Governance/The-Software-Factory-Explained-Learning-Guide.pdf) | PDF |
 
 [Back to contents](#contents)
 
