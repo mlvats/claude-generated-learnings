@@ -2,7 +2,7 @@
 
 Visually rich learning guides (PDF) and slide decks (PPTX), grouped by topic. Click any title to open it on GitHub.
 
-**144 files across 8 topics.**
+**145 files across 8 topics.**
 
 ## Contents
 
@@ -12,7 +12,7 @@ Visually rich learning guides (PDF) and slide decks (PPTX), grouped by topic. Cl
 - [ML Foundations](#ml-foundations) (6)
 - [Software Engineering](#software-engineering) (10)
 - [Networking and Security](#networking-and-security) (13)
-- [Finance and Trading](#finance-and-trading) (42)
+- [Finance and Trading](#finance-and-trading) (43)
 - [Personal Development](#personal-development) (11)
 
 ## LLMs and RAG
@@ -168,46 +168,47 @@ Folder: [`07-Finance-and-Trading/`](07-Finance-and-Trading/)
 |---|---|---|
 | 1 | [10 Legendary Investors 10 Rules](07-Finance-and-Trading/10-Legendary-Investors-10-Rules-Concepts.pptx) | Deck |
 | 2 | [10 Money Concepts](07-Finance-and-Trading/10-Money-Concepts-Learning-Guide.pdf) | PDF |
-| 3 | [12 Year End Tax Moves 2026](07-Finance-and-Trading/12-Year-End-Tax-Moves-2026-Concepts.pptx) | Deck |
-| 4 | [12 Year End Tax Moves 2026](07-Finance-and-Trading/12-Year-End-Tax-Moves-2026-Learning-Guide.pdf) | PDF |
-| 5 | [19 Investing Books Explained](07-Finance-and-Trading/19-Investing-Books-Explained-Learning-Guide.pdf) | PDF |
-| 6 | [25 Money Concepts](07-Finance-and-Trading/25-Money-Concepts-Learning-Guide.pdf) | PDF |
-| 7 | [25 Trading Indicators](07-Finance-and-Trading/25-Trading-Indicators-Learning-Guide.pdf) | PDF |
-| 8 | [48 Laws of Trading](07-Finance-and-Trading/48-Laws-of-Trading-Learning-Guide.pdf) | PDF |
-| 9 | [5 Types of Moats](07-Finance-and-Trading/5-Types-of-Moats-Learning-Guide.pdf) | PDF |
-| 10 | [8 Stock Investing Styles](07-Finance-and-Trading/8-Stock-Investing-Styles-Learning-Guide.pdf) | PDF |
-| 11 | [AI Accounting Tools](07-Finance-and-Trading/AI-Accounting-Tools-Learning-Guide.pdf) | PDF |
-| 12 | [Childhood Money Scripts](07-Finance-and-Trading/Childhood-Money-Scripts-Learning-Guide.pdf) | PDF |
-| 13 | [Financial Modeling](07-Finance-and-Trading/Financial-Modeling-Learning-Guide.pdf) | PDF |
-| 14 | [Financial Statements Connections](07-Finance-and-Trading/Financial-Statements-Connections-Learning-Guide.pdf) | PDF |
-| 15 | [Getting Wealthy Is a Skill](07-Finance-and-Trading/Getting-Wealthy-Is-a-Skill-Concepts.pptx) | Deck |
-| 16 | [How to Build a Stock Portfolio in 2027](07-Finance-and-Trading/How-to-Build-a-Stock-Portfolio-in-2027-Concepts.pptx) | Deck |
-| 17 | [How to Cut Every Bill](07-Finance-and-Trading/How-to-Cut-Every-Bill-Learning-Guide.pdf) | PDF |
-| 18 | [How to Diversify](07-Finance-and-Trading/How-to-Diversify-Learning-Guide.pdf) | PDF |
-| 19 | [How to Pay Less Taxes Legally Explained](07-Finance-and-Trading/How-to-Pay-Less-Taxes-Legally-Explained.pptx) | Deck |
-| 20 | [How to Trade Options](07-Finance-and-Trading/How-to-Trade-Options-Learning-Guide.pdf) | PDF |
-| 21 | [Income ETFs Explained](07-Finance-and-Trading/Income-ETFs-Explained.pptx) | Deck |
-| 22 | [Invest Like Buffett Five Principles](07-Finance-and-Trading/Invest-Like-Buffett-Five-Principles-Learning-Guide.pdf) | PDF |
-| 23 | [JPMorgan 33 Value Picks Explained thefinanceguyyy](07-Finance-and-Trading/JPMorgan-33-Value-Picks-Explained-thefinanceguyyy.pdf) | PDF |
-| 24 | [JPMorgan 33 Value Stocks 2027 nolimitgains](07-Finance-and-Trading/JPMorgan-33-Value-Stocks-2027-nolimitgains.pdf) | PDF |
-| 25 | [Keep More of Your 2027 Paycheck](07-Finance-and-Trading/Keep-More-of-Your-2027-Paycheck-Learning-Guide.pdf) | PDF |
-| 26 | [Morgan Stanley 2027 Stock List](07-Finance-and-Trading/Morgan-Stanley-2027-Stock-List-Learning-Guide.pdf) | PDF |
-| 27 | [Mutual Fund Portfolio AI Prompts](07-Finance-and-Trading/Mutual-Fund-Portfolio-AI-Prompts-Learning-Guide.pdf) | PDF |
-| 28 | [Options Income](07-Finance-and-Trading/Options-Income-Learning-Guide.pdf) | PDF |
-| 29 | [ROI ROE ROA](07-Finance-and-Trading/ROI-ROE-ROA-Learning-Guide.pdf) | PDF |
-| 30 | [Rich Dad Poor Dad](07-Finance-and-Trading/Rich-Dad-Poor-Dad-Learning-Guide.pdf) | PDF |
-| 31 | [Should You Just Buy the SP500](07-Finance-and-Trading/Should-You-Just-Buy-the-SP500-Learning-Guide.pdf) | PDF |
-| 32 | [Swing Trading Cheat Sheet](07-Finance-and-Trading/Swing-Trading-Cheat-Sheet-Learning-Guide.pdf) | PDF |
-| 33 | [Swing Trading](07-Finance-and-Trading/Swing-Trading-Learning-Guide.pdf) | PDF |
-| 34 | [Tax Loss Harvesting](07-Finance-and-Trading/Tax-Loss-Harvesting-Learning-Guide.pdf) | PDF |
-| 35 | [The ETF Field Guide](07-Finance-and-Trading/The-ETF-Field-Guide-Concepts.pptx) | Deck |
-| 36 | [The Family Wealth Tree](07-Finance-and-Trading/The-Family-Wealth-Tree-Learning-Guide.pdf) | PDF |
-| 37 | [The Millionaire Fastlane](07-Finance-and-Trading/The-Millionaire-Fastlane-Learning-Guide.pdf) | PDF |
-| 38 | [The Psychology of Money](07-Finance-and-Trading/The-Psychology-of-Money-Learning-Guide.pdf) | PDF |
-| 39 | [The Richest Man in Babylon](07-Finance-and-Trading/The-Richest-Man-in-Babylon-Learning-Guide.pdf) | PDF |
-| 40 | [The Total Money Makeover](07-Finance-and-Trading/The-Total-Money-Makeover-Learning-Guide.pdf) | PDF |
-| 41 | [The Warren Buffett Way Explained](07-Finance-and-Trading/The-Warren-Buffett-Way-Explained-Learning-Guide.pdf) | PDF |
-| 42 | [Trading Bot](07-Finance-and-Trading/Trading-Bot-Learning-Guide.pdf) | PDF |
+| 3 | [10 Options Strategies Drawn Out](07-Finance-and-Trading/10-Options-Strategies-Drawn-Out-Learning-Guide.pdf) | PDF |
+| 4 | [12 Year End Tax Moves 2026](07-Finance-and-Trading/12-Year-End-Tax-Moves-2026-Concepts.pptx) | Deck |
+| 5 | [12 Year End Tax Moves 2026](07-Finance-and-Trading/12-Year-End-Tax-Moves-2026-Learning-Guide.pdf) | PDF |
+| 6 | [19 Investing Books Explained](07-Finance-and-Trading/19-Investing-Books-Explained-Learning-Guide.pdf) | PDF |
+| 7 | [25 Money Concepts](07-Finance-and-Trading/25-Money-Concepts-Learning-Guide.pdf) | PDF |
+| 8 | [25 Trading Indicators](07-Finance-and-Trading/25-Trading-Indicators-Learning-Guide.pdf) | PDF |
+| 9 | [48 Laws of Trading](07-Finance-and-Trading/48-Laws-of-Trading-Learning-Guide.pdf) | PDF |
+| 10 | [5 Types of Moats](07-Finance-and-Trading/5-Types-of-Moats-Learning-Guide.pdf) | PDF |
+| 11 | [8 Stock Investing Styles](07-Finance-and-Trading/8-Stock-Investing-Styles-Learning-Guide.pdf) | PDF |
+| 12 | [AI Accounting Tools](07-Finance-and-Trading/AI-Accounting-Tools-Learning-Guide.pdf) | PDF |
+| 13 | [Childhood Money Scripts](07-Finance-and-Trading/Childhood-Money-Scripts-Learning-Guide.pdf) | PDF |
+| 14 | [Financial Modeling](07-Finance-and-Trading/Financial-Modeling-Learning-Guide.pdf) | PDF |
+| 15 | [Financial Statements Connections](07-Finance-and-Trading/Financial-Statements-Connections-Learning-Guide.pdf) | PDF |
+| 16 | [Getting Wealthy Is a Skill](07-Finance-and-Trading/Getting-Wealthy-Is-a-Skill-Concepts.pptx) | Deck |
+| 17 | [How to Build a Stock Portfolio in 2027](07-Finance-and-Trading/How-to-Build-a-Stock-Portfolio-in-2027-Concepts.pptx) | Deck |
+| 18 | [How to Cut Every Bill](07-Finance-and-Trading/How-to-Cut-Every-Bill-Learning-Guide.pdf) | PDF |
+| 19 | [How to Diversify](07-Finance-and-Trading/How-to-Diversify-Learning-Guide.pdf) | PDF |
+| 20 | [How to Pay Less Taxes Legally Explained](07-Finance-and-Trading/How-to-Pay-Less-Taxes-Legally-Explained.pptx) | Deck |
+| 21 | [How to Trade Options](07-Finance-and-Trading/How-to-Trade-Options-Learning-Guide.pdf) | PDF |
+| 22 | [Income ETFs Explained](07-Finance-and-Trading/Income-ETFs-Explained.pptx) | Deck |
+| 23 | [Invest Like Buffett Five Principles](07-Finance-and-Trading/Invest-Like-Buffett-Five-Principles-Learning-Guide.pdf) | PDF |
+| 24 | [JPMorgan 33 Value Picks Explained thefinanceguyyy](07-Finance-and-Trading/JPMorgan-33-Value-Picks-Explained-thefinanceguyyy.pdf) | PDF |
+| 25 | [JPMorgan 33 Value Stocks 2027 nolimitgains](07-Finance-and-Trading/JPMorgan-33-Value-Stocks-2027-nolimitgains.pdf) | PDF |
+| 26 | [Keep More of Your 2027 Paycheck](07-Finance-and-Trading/Keep-More-of-Your-2027-Paycheck-Learning-Guide.pdf) | PDF |
+| 27 | [Morgan Stanley 2027 Stock List](07-Finance-and-Trading/Morgan-Stanley-2027-Stock-List-Learning-Guide.pdf) | PDF |
+| 28 | [Mutual Fund Portfolio AI Prompts](07-Finance-and-Trading/Mutual-Fund-Portfolio-AI-Prompts-Learning-Guide.pdf) | PDF |
+| 29 | [Options Income](07-Finance-and-Trading/Options-Income-Learning-Guide.pdf) | PDF |
+| 30 | [ROI ROE ROA](07-Finance-and-Trading/ROI-ROE-ROA-Learning-Guide.pdf) | PDF |
+| 31 | [Rich Dad Poor Dad](07-Finance-and-Trading/Rich-Dad-Poor-Dad-Learning-Guide.pdf) | PDF |
+| 32 | [Should You Just Buy the SP500](07-Finance-and-Trading/Should-You-Just-Buy-the-SP500-Learning-Guide.pdf) | PDF |
+| 33 | [Swing Trading Cheat Sheet](07-Finance-and-Trading/Swing-Trading-Cheat-Sheet-Learning-Guide.pdf) | PDF |
+| 34 | [Swing Trading](07-Finance-and-Trading/Swing-Trading-Learning-Guide.pdf) | PDF |
+| 35 | [Tax Loss Harvesting](07-Finance-and-Trading/Tax-Loss-Harvesting-Learning-Guide.pdf) | PDF |
+| 36 | [The ETF Field Guide](07-Finance-and-Trading/The-ETF-Field-Guide-Concepts.pptx) | Deck |
+| 37 | [The Family Wealth Tree](07-Finance-and-Trading/The-Family-Wealth-Tree-Learning-Guide.pdf) | PDF |
+| 38 | [The Millionaire Fastlane](07-Finance-and-Trading/The-Millionaire-Fastlane-Learning-Guide.pdf) | PDF |
+| 39 | [The Psychology of Money](07-Finance-and-Trading/The-Psychology-of-Money-Learning-Guide.pdf) | PDF |
+| 40 | [The Richest Man in Babylon](07-Finance-and-Trading/The-Richest-Man-in-Babylon-Learning-Guide.pdf) | PDF |
+| 41 | [The Total Money Makeover](07-Finance-and-Trading/The-Total-Money-Makeover-Learning-Guide.pdf) | PDF |
+| 42 | [The Warren Buffett Way Explained](07-Finance-and-Trading/The-Warren-Buffett-Way-Explained-Learning-Guide.pdf) | PDF |
+| 43 | [Trading Bot](07-Finance-and-Trading/Trading-Bot-Learning-Guide.pdf) | PDF |
 
 [Back to contents](#contents)
 
