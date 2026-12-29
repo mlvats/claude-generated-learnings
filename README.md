@@ -2,7 +2,7 @@
 
 Visually rich learning guides (PDF) and slide decks (PPTX), grouped by topic. Click any title to open it on GitHub.
 
-**146 files across 8 topics.**
+**147 files across 8 topics.**
 
 ## Contents
 
@@ -10,7 +10,7 @@ Visually rich learning guides (PDF) and slide decks (PPTX), grouped by topic. Cl
 - [AI Agents](#ai-agents) (20)
 - [AI Engineering and Governance](#ai-engineering-and-governance) (13)
 - [ML Foundations](#ml-foundations) (6)
-- [Software Engineering](#software-engineering) (10)
+- [Software Engineering](#software-engineering) (11)
 - [Networking and Security](#networking-and-security) (13)
 - [Finance and Trading](#finance-and-trading) (43)
 - [Personal Development](#personal-development) (11)
@@ -128,14 +128,15 @@ Folder: [`05-Software-Engineering/`](05-Software-Engineering/)
 |---|---|---|
 | 1 | [API Design Principles](05-Software-Engineering/API-Design-Principles-Learning-Guide.pdf) | PDF |
 | 2 | [Backend Engineering Part 2](05-Software-Engineering/Backend-Engineering-Part-2-Learning-Guide.pdf) | PDF |
-| 3 | [Docker vs Kubernetes Explained](05-Software-Engineering/Docker-vs-Kubernetes-Explained-Learning-Guide.pdf) | PDF |
-| 4 | [How Computer Storage Works](05-Software-Engineering/How-Computer-Storage-Works-Learning-Guide.pdf) | PDF |
-| 5 | [How Threads Work](05-Software-Engineering/How-Threads-Work-Learning-Guide.pdf) | PDF |
-| 6 | [How a Computer Really Works](05-Software-Engineering/How-a-Computer-Really-Works-Learning-Guide.pdf) | PDF |
-| 7 | [Programming Fundamentals](05-Software-Engineering/Programming-Fundamentals-Learning-Guide.pdf) | PDF |
-| 8 | [Python Ecosystem](05-Software-Engineering/Python-Ecosystem-Learning-Guide.pdf) | PDF |
-| 9 | [Python Visualization Libraries](05-Software-Engineering/Python-Visualization-Libraries-Learning-Guide.pdf) | PDF |
-| 10 | [System Design in 10 Pages](05-Software-Engineering/System-Design-in-10-Pages-Learning-Guide.pdf) | PDF |
+| 3 | [DevOps from Zero](05-Software-Engineering/DevOps-from-Zero-Learning-Guide.pdf) | PDF |
+| 4 | [Docker vs Kubernetes Explained](05-Software-Engineering/Docker-vs-Kubernetes-Explained-Learning-Guide.pdf) | PDF |
+| 5 | [How Computer Storage Works](05-Software-Engineering/How-Computer-Storage-Works-Learning-Guide.pdf) | PDF |
+| 6 | [How Threads Work](05-Software-Engineering/How-Threads-Work-Learning-Guide.pdf) | PDF |
+| 7 | [How a Computer Really Works](05-Software-Engineering/How-a-Computer-Really-Works-Learning-Guide.pdf) | PDF |
+| 8 | [Programming Fundamentals](05-Software-Engineering/Programming-Fundamentals-Learning-Guide.pdf) | PDF |
+| 9 | [Python Ecosystem](05-Software-Engineering/Python-Ecosystem-Learning-Guide.pdf) | PDF |
+| 10 | [Python Visualization Libraries](05-Software-Engineering/Python-Visualization-Libraries-Learning-Guide.pdf) | PDF |
+| 11 | [System Design in 10 Pages](05-Software-Engineering/System-Design-in-10-Pages-Learning-Guide.pdf) | PDF |
 
 [Back to contents](#contents)
 
