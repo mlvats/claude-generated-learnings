@@ -2,17 +2,17 @@
 
 Visually rich learning guides (PDF) and slide decks (PPTX), grouped by topic. Click any title to open it on GitHub.
 
-**147 files across 8 topics.**
+**149 files across 8 topics.**
 
 ## Contents
 
 - [LLMs and RAG](#llms-and-rag) (30)
-- [AI Agents](#ai-agents) (20)
+- [AI Agents](#ai-agents) (21)
 - [AI Engineering and Governance](#ai-engineering-and-governance) (13)
 - [ML Foundations](#ml-foundations) (6)
 - [Software Engineering](#software-engineering) (11)
 - [Networking and Security](#networking-and-security) (13)
-- [Finance and Trading](#finance-and-trading) (43)
+- [Finance and Trading](#finance-and-trading) (44)
 - [Personal Development](#personal-development) (11)
 
 ## LLMs and RAG
@@ -80,6 +80,7 @@ Folder: [`02-AI-Agents/`](02-AI-Agents/)
 | 18 | [MCP Explained from Zero](02-AI-Agents/MCP-Explained-from-Zero-Learning-Guide.pdf) | PDF |
 | 19 | [Organise a Claude Code Project](02-AI-Agents/Organise-a-Claude-Code-Project-Learning-Guide.pdf) | PDF |
 | 20 | [What Is an AI Harness](02-AI-Agents/What-Is-an-AI-Harness-Learning-Guide.pdf) | PDF |
+| 21 | [Your First Claude Automations Drawn Out](02-AI-Agents/Your-First-Claude-Automations-Drawn-Out-Learning-Guide.pdf) | PDF |
 
 [Back to contents](#contents)
 
@@ -196,21 +197,22 @@ Folder: [`07-Finance-and-Trading/`](07-Finance-and-Trading/)
 | 26 | [Keep More of Your 2027 Paycheck](07-Finance-and-Trading/Keep-More-of-Your-2027-Paycheck-Learning-Guide.pdf) | PDF |
 | 27 | [Morgan Stanley 2027 Stock List](07-Finance-and-Trading/Morgan-Stanley-2027-Stock-List-Learning-Guide.pdf) | PDF |
 | 28 | [Mutual Fund Portfolio AI Prompts](07-Finance-and-Trading/Mutual-Fund-Portfolio-AI-Prompts-Learning-Guide.pdf) | PDF |
-| 29 | [Options Income](07-Finance-and-Trading/Options-Income-Learning-Guide.pdf) | PDF |
-| 30 | [ROI ROE ROA](07-Finance-and-Trading/ROI-ROE-ROA-Learning-Guide.pdf) | PDF |
-| 31 | [Rich Dad Poor Dad](07-Finance-and-Trading/Rich-Dad-Poor-Dad-Learning-Guide.pdf) | PDF |
-| 32 | [Should You Just Buy the SP500](07-Finance-and-Trading/Should-You-Just-Buy-the-SP500-Learning-Guide.pdf) | PDF |
-| 33 | [Swing Trading Cheat Sheet](07-Finance-and-Trading/Swing-Trading-Cheat-Sheet-Learning-Guide.pdf) | PDF |
-| 34 | [Swing Trading](07-Finance-and-Trading/Swing-Trading-Learning-Guide.pdf) | PDF |
-| 35 | [Tax Loss Harvesting](07-Finance-and-Trading/Tax-Loss-Harvesting-Learning-Guide.pdf) | PDF |
-| 36 | [The ETF Field Guide](07-Finance-and-Trading/The-ETF-Field-Guide-Concepts.pptx) | Deck |
-| 37 | [The Family Wealth Tree](07-Finance-and-Trading/The-Family-Wealth-Tree-Learning-Guide.pdf) | PDF |
-| 38 | [The Millionaire Fastlane](07-Finance-and-Trading/The-Millionaire-Fastlane-Learning-Guide.pdf) | PDF |
-| 39 | [The Psychology of Money](07-Finance-and-Trading/The-Psychology-of-Money-Learning-Guide.pdf) | PDF |
-| 40 | [The Richest Man in Babylon](07-Finance-and-Trading/The-Richest-Man-in-Babylon-Learning-Guide.pdf) | PDF |
-| 41 | [The Total Money Makeover](07-Finance-and-Trading/The-Total-Money-Makeover-Learning-Guide.pdf) | PDF |
-| 42 | [The Warren Buffett Way Explained](07-Finance-and-Trading/The-Warren-Buffett-Way-Explained-Learning-Guide.pdf) | PDF |
-| 43 | [Trading Bot](07-Finance-and-Trading/Trading-Bot-Learning-Guide.pdf) | PDF |
+| 29 | [Nine Money Biases Drawn Out](07-Finance-and-Trading/Nine-Money-Biases-Drawn-Out-Learning-Guide.pdf) | PDF |
+| 30 | [Options Income](07-Finance-and-Trading/Options-Income-Learning-Guide.pdf) | PDF |
+| 31 | [ROI ROE ROA](07-Finance-and-Trading/ROI-ROE-ROA-Learning-Guide.pdf) | PDF |
+| 32 | [Rich Dad Poor Dad](07-Finance-and-Trading/Rich-Dad-Poor-Dad-Learning-Guide.pdf) | PDF |
+| 33 | [Should You Just Buy the SP500](07-Finance-and-Trading/Should-You-Just-Buy-the-SP500-Learning-Guide.pdf) | PDF |
+| 34 | [Swing Trading Cheat Sheet](07-Finance-and-Trading/Swing-Trading-Cheat-Sheet-Learning-Guide.pdf) | PDF |
+| 35 | [Swing Trading](07-Finance-and-Trading/Swing-Trading-Learning-Guide.pdf) | PDF |
+| 36 | [Tax Loss Harvesting](07-Finance-and-Trading/Tax-Loss-Harvesting-Learning-Guide.pdf) | PDF |
+| 37 | [The ETF Field Guide](07-Finance-and-Trading/The-ETF-Field-Guide-Concepts.pptx) | Deck |
+| 38 | [The Family Wealth Tree](07-Finance-and-Trading/The-Family-Wealth-Tree-Learning-Guide.pdf) | PDF |
+| 39 | [The Millionaire Fastlane](07-Finance-and-Trading/The-Millionaire-Fastlane-Learning-Guide.pdf) | PDF |
+| 40 | [The Psychology of Money](07-Finance-and-Trading/The-Psychology-of-Money-Learning-Guide.pdf) | PDF |
+| 41 | [The Richest Man in Babylon](07-Finance-and-Trading/The-Richest-Man-in-Babylon-Learning-Guide.pdf) | PDF |
+| 42 | [The Total Money Makeover](07-Finance-and-Trading/The-Total-Money-Makeover-Learning-Guide.pdf) | PDF |
+| 43 | [The Warren Buffett Way Explained](07-Finance-and-Trading/The-Warren-Buffett-Way-Explained-Learning-Guide.pdf) | PDF |
+| 44 | [Trading Bot](07-Finance-and-Trading/Trading-Bot-Learning-Guide.pdf) | PDF |
 
 [Back to contents](#contents)
 
